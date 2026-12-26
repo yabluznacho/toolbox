@@ -1,2 +1,8 @@
 /** @type {import('next').NextConfig} */
-export default {reactStrictMode:true};
+const ghPages = process.env.GITHUB_PAGES === "true";
+export default {
+  reactStrictMode: true,
+  ...(ghPages
+    ? { output: "export", basePath: "/toolbox", trailingSlash: true, images: { unoptimized: true } }
+    : {}),
+};
