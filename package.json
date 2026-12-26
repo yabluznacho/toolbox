@@ -1,0 +1,1 @@
+{"name":"tools-site","version":"1.0.0","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start","count":"node scripts/count.mjs"},"dependencies":{"next":"15.5.9","pdf-lib":"1.17.1","pdfjs-dist":"^4.10.38","qrcode":"1.5.4","react":"19.1.0","react-dom":"19.1.0"}}
