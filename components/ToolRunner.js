@@ -1,6 +1,7 @@
 "use client";
 import {useState,useRef} from "react";
 import PdfEditor from "./PdfEditor";
+import ExtraTools from "./ExtraTools";
 const dl=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 const fmt=n=>{if(!isFinite(n))return"—";const a=Math.abs(n);return a!==0&&(a<0.0001||a>=1e12)?n.toExponential(6):String(Math.round(n*1e8)/1e8)};
 function Out({v}){const[cp,setCp]=useState("");if(v==null||v==="")return null;return <div className="out"><pre>{String(v)}</pre><button className="btn ghost" onClick={()=>{navigator.clipboard.writeText(String(v));setCp("Copied")}}>{cp||"Copy"}</button></div>}
@@ -150,6 +151,7 @@ export default function ToolRunner({tool}){
  const btn=(label,fn)=><button className="btn" disabled={busy} onClick={run(fn)}>{busy?"Working…":label}</button>;
 
  if(tool.type==="pdfeditor")return <PdfEditor/>;
+ if(tool.type==="extra")return <ExtraTools tool={tool}/>;
  if(tool.type==="pdf")return <div className="tool">
    {cfg.mode==="text2pdf"?<textarea rows={10} value={txt} onChange={e=>setTxt(e.target.value)} placeholder="Type or paste text"/>:
     fileInput(cfg.mode==="img2pdf"?"image/png,image/jpeg":".pdf,application/pdf",cfg.mode==="merge"||cfg.mode==="img2pdf")}
